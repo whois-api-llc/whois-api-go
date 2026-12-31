@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	libraryVersion = "0.1.0"
+	libraryVersion = "1.1.0"
 	userAgent      = "whoisxmlapi-go/" + libraryVersion
 	mediaType      = "application/json"
 )
@@ -20,6 +20,15 @@ const (
 type ClientParams struct {
 	// HTTPClient is the client used to access API endpoint
 	// If it's nil then value API client uses http.DefaultClient
+	//
+	// The API can charge for each request, and net/http can send one again by itself. So a client whose
+	// Transport is nil is used as a copy that sends each request once: over HTTP/1.1, on a new connection,
+	// and without following redirects, unless it has a CheckRedirect.
+	//
+	// A client with a Transport is used as it is, and can send a request again; the README shows the settings
+	// that prevent it. The copy takes its settings from http.DefaultTransport. If the program replaced that or
+	// gave it a DialTLSContext or DialTLS, it is used as it is too. Its MaxConnsPerHost doesn't limit the copies,
+	// and they don't use what RegisterProtocol added.
 	HTTPClient *http.Client
 
 	// Endpoint for 'whois' service
@@ -97,7 +106,12 @@ func (c *Client) Do(ctx context.Context, req *http.Request, v io.Writer) (respon
 
 	req = req.WithContext(ctx)
 
-	resp, err := c.client.Do(req)
+	httpClient := c.client
+	if httpClient.Transport == nil {
+		httpClient = onceClient(httpClient)
+	}
+
+	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("cannot execute request: %w", err)
 	}
