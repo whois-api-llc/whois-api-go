@@ -32,7 +32,7 @@ Using the API Key you can create Client.
 
 Most users will be fine with `NewBasicClient` function. 
 ```go
-client := whoisxmlapigo.NewBasicClient(apikey)
+client := whoisapi.NewBasicClient(apikey)
 ```
 
 If you want to set custom `http.Client` to use proxy then you can use `NewClient` function.
@@ -48,7 +48,7 @@ transport := &http.Transport{
     TLSNextProto:      map[string]func(string, *tls.Conn) http.RoundTripper{},
 }
 
-client := whoisxmlapigo.NewClient(apiKey, whoisxmlapigo.ClientParams{
+client := whoisapi.NewClient(apiKey, whoisapi.ClientParams{
     HTTPClient: &http.Client{
         Transport: transport,
         Timeout:   20 * time.Second,

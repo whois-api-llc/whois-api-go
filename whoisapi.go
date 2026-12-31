@@ -135,6 +135,10 @@ func (service whoisApiServiceOp) Data(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return whoisResp.WhoisRecord, resp, nil
 }
 

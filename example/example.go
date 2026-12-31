@@ -19,7 +19,7 @@ func WhoisData(apikey string) {
 
 	if err != nil {
 		// Handle error message returned by server
-		var apiErr *whoisapi.ErrorMessage
+		var apiErr whoisapi.ErrorMessage
 		if errors.As(err, &apiErr) {
 			log.Println(apiErr.ErrorCode)
 			log.Println(apiErr.Message)
