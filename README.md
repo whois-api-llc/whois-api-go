@@ -32,7 +32,7 @@ Using the API Key you can create Client.
 
 Most users will be fine with `NewBasicClient` function. 
 ```go
-client := whoisapi.NewBasicClient(apikey)
+client := whoisapi.NewBasicClient(apiKey)
 ```
 
 If you want to set custom `http.Client` to use proxy then you can use `NewClient` function.

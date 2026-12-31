@@ -19,7 +19,7 @@ var parsedCalls = []struct {
 	answer string
 	call   func(context.Context, *Client) (interface{}, *Response, error)
 }{
-	{"Data", `{}`, func(ctx context.Context, c *Client) (interface{}, *Response, error) {
+	{"Data", `{"WhoisRecord":{}}`, func(ctx context.Context, c *Client) (interface{}, *Response, error) {
 		return c.Data(ctx, "example.com")
 	}},
 }
@@ -29,7 +29,7 @@ var parsedCalls = []struct {
 func TestErrorStatusIsAnError(t *testing.T) {
 	for _, tt := range parsedCalls {
 		tt := tt
-		for _, status := range []int{200, 401, 429, 500, 503} {
+		for _, status := range []int{200, 300, 401, 429, 500, 503} {
 			status := status
 			t.Run(tt.name+"/"+strconv.Itoa(status), func(t *testing.T) {
 				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
